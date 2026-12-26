@@ -86,15 +86,15 @@ input,select,textarea{background:white;color:#351a14;border:1px solid #e8c4cf!im
 
 <section><h2>Escolha sua categoria</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;text-align:center;margin-top:22px"><a href="#comprar" style="text-decoration:none;color:#351a14;font-weight:700"><img src="assets/brigadeiros.jpg" alt="Brigadeiros" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Brigadeiros</a><a href="#comprar" style="text-decoration:none;color:#351a14;font-weight:700"><img src="assets/coxinha.jpg" alt="Coxinha de morango" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Coxinha de morango</a><a href="#comprar" style="text-decoration:none;color:#351a14;font-weight:700"><img src="assets/caixinha.jpg" alt="Caixinhas" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Caixinhas</a><a href="#comprar" style="text-decoration:none;color:#351a14;font-weight:700"><img src="assets/tematicos.jpg" alt="Temáticos" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Temáticos</a><a href="#comprar" style="text-decoration:none;color:#351a14;font-weight:700"><img src="assets/pao-de-mel.jpg" alt="Pão de mel" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Pão de mel</a></div></section><section id="comprar">
 <h2>Comprar agora</h2>
-<p class="intro">Monte sua caixinha, confira o total e finalize o pedido aqui na página. O WhatsApp fica só como contato, se você precisar falar com a Pri.</p>
+<p class="intro">Monte sua caixinha, confira o total e vá para a página de finalização. O WhatsApp fica só como contato, se você precisar falar com a Pri.</p>
 <div id="loja" class="grade"></div>
 <div class="card" style="margin-top:22px">
-<h3>Finalizar pedido</h3>
-<label>Nome<input id="nome" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"></label>
-<label>WhatsApp<input id="telefone" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"></label>
-<label>Entrega<select id="entrega" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"><option>Retirada</option><option>Delivery</option></select></label>
-<label>Data desejada<input id="data" type="date" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"></label>
-<label>Observações<textarea id="obs" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"></textarea></label>
+<h3>Sua caixinha</h3>
+
+
+
+
+
 <h3 id="total">Total: R$ 0,00</h3>
 <button class="botao" style="border:0;cursor:pointer" onclick="finalizar()">Ir para finalizar compra</button>
 <p id="confirmacao" role="status"></p>
@@ -107,8 +107,8 @@ const produtos=[
 let carrinho={};const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');
 document.querySelector('#loja').innerHTML=produtos.map((p,i)=>`<article class="card" style="overflow:hidden;padding:0"><img src="${p.foto}" alt="${p.nome}" style="width:100%;height:150px;object-fit:cover;display:block"><div style="padding:20px"><h3>${p.nome}</h3><p class="preco">${real(p.preco)}</p><div style="display:flex;align-items:center;gap:12px"><button aria-label="Diminuir" style="width:42px;height:42px;border-radius:50%;border:0;font-size:22px;cursor:pointer" onclick="mudar(${i},-1)">−</button><strong id="q${i}" style="font-size:22px">0</strong><button aria-label="Aumentar" style="width:42px;height:42px;border-radius:50%;border:0;background:#d95d84;color:white;font-size:22px;cursor:pointer" onclick="mudar(${i},1)">+</button></div></div></article>`).join('');
 function mudar(i,d){carrinho[i]=Math.max(0,(carrinho[i]||0)+d);if(!carrinho[i])delete carrinho[i];document.querySelector('#q'+i).textContent=carrinho[i]||0;atualizar()}
-function atualizar(){let total=Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i].preco*q,0);document.querySelector('#total').textContent='Total: '+real(total);let qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.querySelector('#resumoCarrinho').textContent=qtd?`${qtd} item(ns) · ${real(total)}`:'Sua caixinha está vazia';return total}
-function finalizar(){let total=atualizar();if(!total){confirmacao.textContent='Escolha pelo menos um item.';return}if(!nome.value.trim()||!telefone.value.trim()||!data.value){confirmacao.textContent='Preencha nome, WhatsApp e data desejada.';return}let pedido={codigo:'SC-'+Date.now().toString().slice(-6),nome:nome.value.trim(),telefone:telefone.value.trim(),entrega:entrega.value,data:data.value,obs:obs.value.trim(),itens:Object.entries(carrinho).map(([i,q])=>({produto:produtos[i].nome,quantidade:q,preco:produtos[i].preco})),total,status:'novo'};let pedidos=JSON.parse(localStorage.getItem('sweetCharmPedidos')||'[]');pedidos.push(pedido);localStorage.setItem('sweetCharmPedidos',JSON.stringify(pedidos));carrinho={};produtos.forEach((_,i)=>document.querySelector('#q'+i).textContent='0');nome.value='';telefone.value='';data.value='';obs.value='';entrega.selectedIndex=0;atualizar();confirmacao.innerHTML=`<strong>Pedido recebido.</strong><br>Guarde seu código: <strong style="font-size:28px">${pedido.codigo}</strong>`;confirmacao.scrollIntoView({behavior:'smooth',block:'center'})}
+function atualizar(){let total=Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i].preco*q,0);document.querySelector('#total').textContent='Total: '+real(total);let qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.querySelector('#barraCarrinho').innerHTML='<span>'+(qtd?qtd+' '+(qtd==1?'item':'itens')+' • '+real(total):'Sua caixinha está vazia')+'</span><a href="finalizar.html" onclick="finalizar();return false" style="background:#d95d84;color:white;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:800">Ver pedido</a>';return total}
+function finalizar(){let total=atualizar();if(!total){confirmacao.textContent='Escolha pelo menos um item.';return}let itens=Object.entries(carrinho).map(([i,q])=>({produto:produtos[i].nome,preco:produtos[i].preco,quantidade:q}));localStorage.setItem('sweetCharmCarrinho',JSON.stringify(itens));location.href='finalizar.html'}
 </script>
 <section id="encomendar" class="passos">
 <h2>Como encomendar</h2>
@@ -140,5 +140,5 @@ function consultarPedido(){let pedidos=JSON.parse(localStorage.getItem('sweetCha
 </script>
 <p style="text-align:center"><a href="vendedora.html">Área da Pri</a></p><footer><strong>Sweet Charm · Doce Encanto</strong><br>Brigadeiros gourmet artesanais em Santo André</footer>
 <a class="fixo" href="#comprar">Comprar</a>
-<div id="barraCarrinho" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff4ec;color:#351a14;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35)"><strong id="resumoCarrinho">Sua caixinha está vazia</strong><a href="#comprar" style="background:#d95d84;color:white;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:800">Ver pedido</a></div></body>
+<div id="barraCarrinho" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff4ec;color:#351a14;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35)"><strong id="resumoCarrinho">Sua caixinha está vazia</strong><a href="#comprar" style="background:#d95d84;color:white;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:800" onclick="finalizar();return false">Ver pedido</a></div></body>
 </html>
