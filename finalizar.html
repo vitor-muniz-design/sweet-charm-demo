@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sweet Charm · Finalizar compra</title>
+<style>body{font-family:Arial;margin:0;background:#fff7f3;color:#351a14}main{max-width:760px;margin:auto;padding:24px 18px 70px}h1{font-family:Georgia;color:#8f1d45}.card{background:white;border:1px solid #f0d5dc;border-radius:24px;padding:24px;box-shadow:0 12px 30px rgba(80,20,45,.08)}label{font-weight:700}input,select,textarea{width:100%;font-size:16px;padding:13px;border:1px solid #e8c4cf;border-radius:13px;margin:7px 0 16px;box-sizing:border-box}button{width:100%;background:#c72c62;color:white;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:800;cursor:pointer}a{color:#8f1d45;font-weight:700}.total{font-size:26px;font-weight:900;color:#c72c62}</style></head>
+<body><main><p><a href="./">Voltar para a loja</a></p><h1>Finalizar compra</h1><div class="card"><h2>Seu pedido</h2><div id="itens"></div><p class="total" id="total"></p>
+<label>Nome<input id="nome" autocomplete="name"></label><label>WhatsApp<input id="telefone" inputmode="tel" autocomplete="tel"></label><label>Entrega<select id="entrega"><option>Retirada</option><option>Delivery</option></select></label><label>Endereço, se for delivery<input id="endereco" autocomplete="street-address"></label><label>Data desejada<input id="data" type="date"></label><label>Observações<textarea id="obs"></textarea></label>
+<button onclick="finalizar()">Confirmar pedido</button><p id="msg" role="status"></p></div></main>
+<script>
+const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');
+let carrinho=JSON.parse(localStorage.getItem('sweetCharmCarrinho')||'[]');
+let total=carrinho.reduce((s,i)=>s+i.preco*i.quantidade,0);
+itens.innerHTML=carrinho.length?'<ul>'+carrinho.map(i=>`<li>${i.quantidade}x ${i.produto} — ${real(i.preco*i.quantidade)}</li>`).join('')+'</ul>':'<p>Sua caixinha está vazia.</p>';
+document.querySelector('#total').textContent='Total: '+real(total);
+function finalizar(){if(!carrinho.length){msg.textContent='Sua caixinha está vazia.';return}if(!nome.value.trim()||!telefone.value.trim()||!data.value){msg.textContent='Preencha nome, WhatsApp e data desejada.';return}if(entrega.value==='Delivery'&&!endereco.value.trim()){msg.textContent='Preencha o endereço para delivery.';return}
+let pedido={codigo:'SC-'+Date.now().toString().slice(-6),nome:nome.value.trim(),telefone:telefone.value.trim(),entrega:entrega.value,endereco:endereco.value.trim(),data:data.value,obs:obs.value.trim(),itens:carrinho,total,status:'novo',comprovante:null};
+let pedidos=JSON.parse(localStorage.getItem('sweetCharmPedidos')||'[]');pedidos.push(pedido);localStorage.setItem('sweetCharmPedidos',JSON.stringify(pedidos));localStorage.removeItem('sweetCharmCarrinho');
+location.href='comprovante.html?pedido='+encodeURIComponent(pedido.codigo)}
+</script></body></html>
