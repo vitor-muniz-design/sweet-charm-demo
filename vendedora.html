@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sweet Charm · Área da Pri</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff7f3;color:#351a14}header{background:linear-gradient(120deg,#2b120e,#6b2440);color:white;padding:28px 20px}header div,main{max-width:1180px;margin:auto}h1{font-family:Georgia;margin:0;font-size:42px}header p{color:#f2d7ce}main{padding:24px 18px 70px}.metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metrica,.card{background:white;border:1px solid #f0d5dc;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(80,20,45,.07)}.numero{font-size:32px;font-weight:900;color:#c72c62}.filtros{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0}button{border:0;border-radius:999px;padding:10px 15px;background:#ffe3ec;color:#8f1d45;font-weight:800;cursor:pointer;font-size:15px}button.ativo,button.pago{background:#c72c62;color:white}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.status{display:inline-block;background:#fff0f5;color:#8f1d45;padding:6px 10px;border-radius:999px;font-weight:800}.total{font-size:24px;font-weight:900;color:#c72c62}a{color:#8f1d45;font-weight:800}@media(max-width:760px){.metricas{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff7f3;color:#351a14}header{background:linear-gradient(120deg,#2b120e,#6b2440);color:white;padding:28px 20px}header div,main{max-width:1180px;margin:auto}h1{font-family:Georgia;margin:0;font-size:42px}header p{color:#f2d7ce}main{padding:24px 18px 70px}.metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metrica,.card{background:white;border:1px solid #f0d5dc;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(80,20,45,.07)}.numero{font-size:32px;font-weight:900;color:#c72c62}.filtros{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}button{border:1px solid #ddd3cf;border-radius:999px;padding:10px 15px;background:#f4f1ef;color:#5b4a44;font-weight:800;cursor:pointer;font-size:15px}button.ativo{background:#c72c62;border-color:#c72c62;color:white}.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.status{display:inline-block;background:#fff0f5;color:#8f1d45;padding:6px 10px;border-radius:999px;font-weight:800}.total{font-size:24px;font-weight:900;color:#c72c62}a{color:#8f1d45;font-weight:800}.limpar{margin-top:26px}.limpar h2{margin-top:0}@media(max-width:760px){.metricas{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}main{padding:20px 14px 56px}.filtros{gap:12px;margin:22px 0}.acoes{gap:12px}button{padding:11px 16px}.grade{grid-template-columns:1fr}.card,.metrica{padding:18px}}
 </style></head><body>
 <header><div><p><a style="color:#f4a7bd" href="./">Voltar para a loja</a></p><h1>Área da Pri</h1><p>Pedidos, comprovantes, pagamento e produção em um lugar só.</p></div></header>
 <main>
@@ -19,6 +19,11 @@
 <button data-filtro="pronto" onclick="filtrar('pronto',this)">Prontos</button>
 </div>
 <section id="pedidos" class="grade"></section>
+<section class="card limpar">
+<h2>Limpar pedidos</h2>
+<p>Apague todos os pedidos salvos neste aparelho. As métricas e a lista serão atualizadas em seguida.</p>
+<button type="button" onclick="limparPedidos()">Apagar todos os pedidos</button>
+</section>
 </main>
 <script>
 const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');let filtro='todos';
@@ -26,6 +31,7 @@ function pedidos(){return JSON.parse(localStorage.getItem('sweetCharmPedidos')||
 function salvar(p){localStorage.setItem('sweetCharmPedidos',JSON.stringify(p));render()}
 function mudar(codigo,campo,valor){let p=pedidos();let x=p.find(o=>o.codigo===codigo);if(x)x[campo]=valor;salvar(p)}
 function filtrar(f,botao){filtro=f;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));botao.classList.add('ativo');render()}
+function limparPedidos(){if(!confirm('Apagar todos os pedidos salvos neste aparelho? Essa ação não pode ser desfeita.'))return;localStorage.removeItem('sweetCharmPedidos');filtro='todos';document.querySelectorAll('.filtros button').forEach(b=>b.classList.toggle('ativo',b.dataset.filtro==='todos'));render()}
 function render(){let p=pedidos();
 novos.textContent=p.filter(x=>x.status==='novo').length;
 aguardando.textContent=p.filter(x=>(x.pagamento||'aguardando')==='aguardando').length;
@@ -40,11 +46,13 @@ ${x.obs?`<p><strong>Observações:</strong> ${x.obs}</p>`:''}
 <p class="total">${real(x.total)}</p>
 <p>${x.comprovante?`<a href="${x.comprovante.dados}" download="${x.comprovante.nome}">Ver comprovante</a>`:'Sem comprovante anexado.'}</p>
 <h3>Pagamento: ${x.pagamento||'aguardando'}</h3>
-<button onclick="mudar('${x.codigo}','pagamento','aguardando')">Aguardando</button>
-<button class="pago" onclick="mudar('${x.codigo}','pagamento','pago')">Pago</button>
-<button onclick="mudar('${x.codigo}','pagamento','nao pago')">Não pago</button>
+<div class="acoes">
+<button${(x.pagamento||'aguardando')==='aguardando'?' class="ativo"':''} onclick="mudar('${x.codigo}','pagamento','aguardando')">Aguardando</button>
+<button${x.pagamento==='pago'?' class="ativo"':''} onclick="mudar('${x.codigo}','pagamento','pago')">Pago</button>
+<button${x.pagamento==='nao pago'?' class="ativo"':''} onclick="mudar('${x.codigo}','pagamento','nao pago')">Não pago</button>
+</div>
 <h3>Produção: ${x.status}</h3>
-${['confirmado','producao','pronto','entregue','cancelado'].map(s=>`<button onclick="mudar('${x.codigo}','status','${s}')">${s}</button>`).join(' ')}
+<div class="acoes">${['confirmado','producao','pronto','entregue','cancelado'].map(s=>`<button${s===x.status?' class="ativo"':''} onclick="mudar('${x.codigo}','status','${s}')">${s}</button>`).join('')}</div>
 </article>`).join(''):'<article class="card"><h2>Nenhum pedido aqui</h2><p>Quando uma cliente finalizar a compra, o pedido aparece nesta parede.</p></article>'}
 render()
 </script></body></html>
