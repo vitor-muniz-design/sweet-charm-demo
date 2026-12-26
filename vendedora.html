@@ -1,15 +1,50 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sweet Charm · Área da Pri</title>
-<style>body{font-family:Arial;margin:0;background:#fff4ec;color:#351a14}main{max-width:1100px;margin:auto;padding:24px}h1{font-family:Georgia;color:#8f1d45}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:white;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.08)}button{background:#8f1d45;color:white;border:0;border-radius:999px;padding:9px 14px;margin:3px;cursor:pointer}.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.numero{font-size:2rem;font-weight:800;color:#8f1d45}a{color:#8f1d45;font-weight:700}</style></head>
-<body><main><p><a href="./">Voltar para a loja</a></p><h1>Área da Pri</h1><p>Pedidos feitos na página, status de produção e resumo de vendas.</p>
-<section class="resumo"><article class="card"><div class="numero" id="novos">0</div>Pedidos novos</article><article class="card"><div class="numero" id="total">R$ 0,00</div>Vendas registradas</article><article class="card"><div class="numero" id="quantidade">0</div>Pedidos no sistema</article></section>
-<h2>Pedidos</h2><div id="pedidos" class="grid"></div>
-<h2>Como funciona</h2><article class="card"><p>Cliente compra na página, o pedido entra aqui, você confirma, coloca em produção, marca pronto e entregue. Na versão de produção, esta área terá login da Pri e banco de dados hospedado para receber pedidos de qualquer celular.</p></article>
-</main><script>
-const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');
+<style>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff7f3;color:#351a14}header{background:linear-gradient(120deg,#2b120e,#6b2440);color:white;padding:28px 20px}header div,main{max-width:1180px;margin:auto}h1{font-family:Georgia;margin:0;font-size:42px}header p{color:#f2d7ce}main{padding:24px 18px 70px}.metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metrica,.card{background:white;border:1px solid #f0d5dc;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(80,20,45,.07)}.numero{font-size:32px;font-weight:900;color:#c72c62}.filtros{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0}button{border:0;border-radius:999px;padding:10px 15px;background:#ffe3ec;color:#8f1d45;font-weight:800;cursor:pointer;font-size:15px}button.ativo,button.pago{background:#c72c62;color:white}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.status{display:inline-block;background:#fff0f5;color:#8f1d45;padding:6px 10px;border-radius:999px;font-weight:800}.total{font-size:24px;font-weight:900;color:#c72c62}a{color:#8f1d45;font-weight:800}@media(max-width:760px){.metricas{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
+</style></head><body>
+<header><div><p><a style="color:#f4a7bd" href="./">Voltar para a loja</a></p><h1>Área da Pri</h1><p>Pedidos, comprovantes, pagamento e produção em um lugar só.</p></div></header>
+<main>
+<section class="metricas">
+<article class="metrica"><div class="numero" id="novos">0</div>Pedidos novos</article>
+<article class="metrica"><div class="numero" id="aguardando">0</div>Aguardando pagamento</article>
+<article class="metrica"><div class="numero" id="producao">0</div>Em produção</article>
+<article class="metrica"><div class="numero" id="vendas">R$ 0,00</div>Vendas pagas</article>
+</section>
+<div class="filtros">
+<button data-filtro="todos" class="ativo" onclick="filtrar('todos',this)">Todos</button>
+<button data-filtro="novo" onclick="filtrar('novo',this)">Novos</button>
+<button data-filtro="aguardando" onclick="filtrar('aguardando',this)">Aguardando pagamento</button>
+<button data-filtro="pago" onclick="filtrar('pago',this)">Pagos</button>
+<button data-filtro="producao" onclick="filtrar('producao',this)">Produção</button>
+<button data-filtro="pronto" onclick="filtrar('pronto',this)">Prontos</button>
+</div>
+<section id="pedidos" class="grade"></section>
+</main>
+<script>
+const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');let filtro='todos';
 function pedidos(){return JSON.parse(localStorage.getItem('sweetCharmPedidos')||'[]')}
 function salvar(p){localStorage.setItem('sweetCharmPedidos',JSON.stringify(p));render()}
-function pagamento(codigo,valor){let p=pedidos();let pedido=p.find(x=>x.codigo===codigo);if(pedido)pedido.pagamento=valor;salvar(p)}
-function mudar(codigo,status){let p=pedidos();let pedido=p.find(x=>x.codigo===codigo);if(pedido)pedido.status=status;salvar(p)}
-function render(){let p=pedidos();novos.textContent=p.filter(x=>x.status==='novo').length;quantidade.textContent=p.length;total.textContent=real(p.filter(x=>x.status!=='cancelado').reduce((s,x)=>s+x.total,0));
-document.querySelector('#pedidos').innerHTML=p.length?p.slice().reverse().map(x=>`<article class="card"><h3>${x.codigo} · ${x.status}</h3><p><strong>${x.nome}</strong><br>${x.telefone}<br>${x.entrega} · ${x.data||'sem data'}</p><ul>${x.itens.map(i=>`<li>${i.quantidade}x ${i.produto}</li>`).join('')}</ul><p>${x.obs||''}</p><strong>${real(x.total)}</strong><br>${x.comprovante?`<p><a href="${x.comprovante.dados}" download="${x.comprovante.nome}">Ver comprovante</a></p>`:'<p>Sem comprovante anexado.</p>'}<p><strong>Pagamento:</strong> ${x.pagamento||'aguardando'}</p>${['aguardando','pago','nao pago'].map(s=>`<button onclick="pagamento('${x.codigo}','${s}')">${s}</button>`).join('')}<p><strong>Produção:</strong></p>${['confirmado','producao','pronto','entregue','cancelado'].map(s=>`<button onclick="mudar('${x.codigo}','${s}')">${s}</button>`).join('')}</article>`).join(''):'<article class="card"><h3>Nenhum pedido ainda</h3><p>Faça uma compra de teste na loja e volte aqui para ver o pedido entrar.</p></article>'}
-render()</script></body></html>
+function mudar(codigo,campo,valor){let p=pedidos();let x=p.find(o=>o.codigo===codigo);if(x)x[campo]=valor;salvar(p)}
+function filtrar(f,botao){filtro=f;document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('ativo'));botao.classList.add('ativo');render()}
+function render(){let p=pedidos();
+novos.textContent=p.filter(x=>x.status==='novo').length;
+aguardando.textContent=p.filter(x=>(x.pagamento||'aguardando')==='aguardando').length;
+producao.textContent=p.filter(x=>x.status==='producao').length;
+vendas.textContent=real(p.filter(x=>x.pagamento==='pago').reduce((s,x)=>s+x.total,0));
+let lista=p.filter(x=>filtro==='todos'||x.status===filtro||(x.pagamento||'aguardando')===filtro);
+document.querySelector('#pedidos').innerHTML=lista.length?lista.slice().reverse().map(x=>`<article class="card">
+<span class="status">${x.codigo}</span><h2>${x.nome}</h2>
+<p>${x.telefone}<br>${x.entrega}${x.endereco?' · '+x.endereco:''}<br>Data: ${x.data||'não informada'}</p>
+<ul>${x.itens.map(i=>`<li>${i.quantidade}x ${i.produto}</li>`).join('')}</ul>
+${x.obs?`<p><strong>Observações:</strong> ${x.obs}</p>`:''}
+<p class="total">${real(x.total)}</p>
+<p>${x.comprovante?`<a href="${x.comprovante.dados}" download="${x.comprovante.nome}">Ver comprovante</a>`:'Sem comprovante anexado.'}</p>
+<h3>Pagamento: ${x.pagamento||'aguardando'}</h3>
+<button onclick="mudar('${x.codigo}','pagamento','aguardando')">Aguardando</button>
+<button class="pago" onclick="mudar('${x.codigo}','pagamento','pago')">Pago</button>
+<button onclick="mudar('${x.codigo}','pagamento','nao pago')">Não pago</button>
+<h3>Produção: ${x.status}</h3>
+${['confirmado','producao','pronto','entregue','cancelado'].map(s=>`<button onclick="mudar('${x.codigo}','status','${s}')">${s}</button>`).join(' ')}
+</article>`).join(''):'<article class="card"><h2>Nenhum pedido aqui</h2><p>Quando uma cliente finalizar a compra, o pedido aparece nesta parede.</p></article>'}
+render()
+</script></body></html>
