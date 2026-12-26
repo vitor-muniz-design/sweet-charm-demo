@@ -99,16 +99,16 @@ function finalizar(){let total=atualizar();if(!total){confirmacao.textContent='E
 
 <section id="meus-pedidos">
 <h2>Meus pedidos</h2>
-<p class="intro">Informe seu WhatsApp e o código do pedido.</p>
+<p class="intro">Informe o código do pedido.</p>
 <div class="card">
-<label>Seu WhatsApp<input id="consultaTelefone" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"></label>
+
 <label>Código do pedido<input id="consultaCodigo" style="width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0 12px"></label>
 <button class="botao" style="border:0;cursor:pointer" onclick="consultarPedido()">Consultar meu pedido</button>
 <div id="resultadoConsulta"></div>
 </div>
 </section>
 <script>
-function consultarPedido(){let pedidos=JSON.parse(localStorage.getItem('sweetCharmPedidos')||'[]');let pedido=pedidos.find(x=>x.telefone===consultaTelefone.value&&x.codigo===consultaCodigo.value.trim().toUpperCase());resultadoConsulta.innerHTML=pedido?`<h3>${pedido.codigo} · ${pedido.status}</h3><ul>${pedido.itens.map(i=>`<li>${i.quantidade}x ${i.produto}</li>`).join('')}</ul><strong>Total: ${real(pedido.total)}</strong>`:'<p>Pedido não encontrado com esse WhatsApp e código.</p>'}
+function consultarPedido(){let pedidos=JSON.parse(localStorage.getItem('sweetCharmPedidos')||'[]');let pedido=pedidos.find(x=>x.codigo===consultaCodigo.value.trim().toUpperCase());resultadoConsulta.innerHTML=pedido?`<h3>${pedido.codigo} · ${pedido.status}</h3><ul>${pedido.itens.map(i=>`<li>${i.quantidade}x ${i.produto}</li>`).join('')}</ul><strong>Total: ${real(pedido.total)}</strong>`:'<p>Pedido não encontrado com esse código.</p>'}
 </script>
 <footer><strong>Sweet Charm · Doce Encanto</strong><br>Brigadeiros gourmet artesanais em Santo André</footer>
 <a class="fixo" href="#comprar">Comprar</a>
