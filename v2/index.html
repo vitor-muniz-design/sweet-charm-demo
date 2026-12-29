@@ -53,6 +53,11 @@ h2 em{color:var(--rosa);font-style:italic}
 .categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;text-align:center;margin-top:18px}
 .categorias a{text-decoration:none;color:var(--texto);font-weight:600;font-size:.94rem}
 .categorias img{width:78px;height:78px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px;border:3px solid var(--branco);outline:2px solid var(--rosa-claro);box-shadow:0 8px 18px rgba(217,79,122,.18)}
+#carrinho-eventos{background:var(--branco);border:1px solid var(--linha);border-radius:20px;padding:22px}
+#carrinho-eventos .grade{margin-top:14px}
+#carrinho-eventos .card{background:var(--rosa-fundo);box-shadow:none;padding:12px}
+#carrinho-eventos .card p{font-size:.95rem}
+#carrinho-eventos .passo{color:var(--rosa);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;margin:0 0 4px}
 #clientes{background:var(--rosa-suave);border:1px solid var(--linha);border-radius:20px;padding:26px 22px}
 #clientes .card{background:var(--branco);box-shadow:none}
 .depoimento{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.12rem;color:var(--texto);margin:0 0 8px}
@@ -95,11 +100,24 @@ footer .ouro{color:var(--rosa);font-style:italic}
   .categorias img{width:66px;height:66px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#carrinho-eventos .carrossel{position:relative;margin-top:14px}
+#carrinho-eventos .trilho{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#carrinho-eventos .trilho::-webkit-scrollbar{display:none}
+#carrinho-eventos .trilho .card{flex:0 0 min(82%,320px);scroll-snap-align:start}
+#carrinho-eventos .controles{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+#carrinho-eventos .seta{width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:var(--branco);color:var(--rosa);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#carrinho-eventos .seta:disabled{opacity:.35;cursor:default}
+#carrinho-eventos .pontinhos{display:flex;gap:7px}
+#carrinho-eventos .pontinho{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--rosa-claro);cursor:pointer}
+#carrinho-eventos .pontinho.ativo{background:var(--rosa);transform:scale(1.25)}
+@media(min-width:761px){#carrinho-eventos .trilho .card{flex-basis:calc(50% - 5px)}}
+@media(prefers-reduced-motion:reduce){#carrinho-eventos .trilho{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="aviso" role="note">Demonstração de portfólio — encomendas desativadas</div>
-<header class="topo"><div class="marca">Sweet <span>Charm</span></div><nav><a href="#sabores">Sabores</a><a href="#categorias">Categorias</a><a href="#comprar">Cardápio</a><a href="#clientes">Clientes</a></nav></header>
+<header class="topo"><div class="marca">Sweet <span>Charm</span></div><nav><a href="#sabores">Sabores</a><a href="#categorias">Categorias</a><a href="#comprar">Cardápio</a><a href="#carrinho-eventos">Eventos</a><a href="#clientes">Clientes</a></nav></header>
 
 <section class="hero">
 <span class="selo">Santo André · Delivery · Demonstração</span>
@@ -143,6 +161,19 @@ footer .ouro{color:var(--rosa);font-style:italic}
 </div>
 </section>
 
+<section id="carrinho-eventos">
+<p class="kicker">Para a sua festa</p>
+<h2>Carrinho de doces <em>para eventos</em></h2>
+<p class="intro">O carrinho vai até o seu evento e os convidados escolhem os sabores na hora, servidos com carinho. Ideal para aniversários, casamentos, chás e confraternizações.</p>
+<div class="carrossel"><div class="trilho" aria-label="Carrinho de doces para eventos, deslize para ver mais">
+<article class="card"><p class="passo">Passo 1</p><h3>Escolha a data</h3><p>Conte o dia, o local e quantos convidados vão participar.</p></article>
+<article class="card"><p class="passo">Passo 2</p><h3>Monte os sabores</h3><p>Selecione os brigadeiros favoritos para o carrinho levar.</p></article>
+<article class="card"><p class="passo">Passo 3</p><h3>Aproveite a festa</h3><p>O carrinho chega montado e cada convidado monta a sua caixinha.</p></article>
+<article class="card"><p class="passo">Orçamento</p><h3>Sob consulta</h3><p>O valor varia com a quantidade de doces e o tempo de festa.</p></article>
+</div><div class="controles"><button class="seta seta-anterior" type="button" aria-label="Anterior">&#8249;</button><div class="pontinhos" role="tablist" aria-label="Itens do carrinho de doces"><button class="pontinho ativo" type="button" aria-label="Ir para o item 1"></button><button class="pontinho" type="button" aria-label="Ir para o item 2"></button><button class="pontinho" type="button" aria-label="Ir para o item 3"></button><button class="pontinho" type="button" aria-label="Ir para o item 4"></button></div><button class="seta seta-proxima" type="button" aria-label="Próximo">&#8250;</button></div></div>
+<button class="botao botao-desativado" type="button" disabled aria-disabled="true">Encomendas desativadas nesta demonstração</button>
+</section>
+
 <section id="clientes">
 <p class="kicker">Quem provou</p>
 <h2>Quem provou, <em>aprovou</em></h2>
@@ -168,6 +199,35 @@ const secoes=[{id:'brigadeiros',titulo:'Brigadeiros',itens:[0,1,2,3,4,5,6,7,8,9,
 document.querySelector('#loja').innerHTML=secoes.map(secao=>`<section class="categoria" id="${secao.id}"><h3 class="titulo-categoria">${secao.titulo}</h3><div class="grade">${secao.itens.map(i=>{const p=produtos[i];return `<article class="card produto"><img src="${p.foto}" alt="${p.nome}" loading="lazy"><div class="corpo"><h3>${p.nome}</h3><p class="preco">${real(p.preco)}</p><div class="qtd"><button type="button" class="menos" aria-label="Diminuir ${p.nome}" onclick="mudar(${i},-1)">−</button><strong id="q${i}">0</strong><button type="button" class="mais" aria-label="Aumentar ${p.nome}" onclick="mudar(${i},1)">+</button></div></div></article>`}).join('')}</div></section>`).join('');
 function mudar(i,d){carrinho[i]=Math.max(0,(carrinho[i]||0)+d);if(!carrinho[i])delete carrinho[i];document.querySelector('#q'+i).textContent=carrinho[i]||0;atualizar()}
 function atualizar(){let total=Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i].preco*q,0);let qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.querySelector('#total').textContent='Total: '+real(total);document.querySelector('#resumoCarrinho').textContent=qtd?qtd+' '+(qtd==1?'item':'itens')+' • '+real(total):'Sua caixinha de exemplo está vazia';return total}
+</script>
+
+<script>
+(function(){
+  var trilho=document.querySelector('#carrinho-eventos .trilho');
+  if(!trilho)return;
+  var cards=[].slice.call(trilho.children);
+  var anterior=document.querySelector('#carrinho-eventos .seta-anterior');
+  var proxima=document.querySelector('#carrinho-eventos .seta-proxima');
+  var pontinhos=[].slice.call(document.querySelectorAll('#carrinho-eventos .pontinho'));
+  function indice(){
+    var centro=trilho.scrollLeft+trilho.clientWidth/2, melhor=0, dist=Infinity;
+    cards.forEach(function(card,i){var meio=card.offsetLeft+card.offsetWidth/2;var d=Math.abs(meio-centro);if(d<dist){dist=d;melhor=i}});
+    return melhor;
+  }
+  function atualizar(){
+    var i=indice();
+    pontinhos.forEach(function(p,j){p.classList.toggle('ativo',j===i);p.setAttribute('aria-current',j===i?'true':'false')});
+    anterior.disabled=trilho.scrollLeft<=4;
+    proxima.disabled=trilho.scrollLeft>=trilho.scrollWidth-trilho.clientWidth-4;
+  }
+  function irPara(i){i=Math.max(0,Math.min(cards.length-1,i));trilho.scrollTo({left:cards[i].offsetLeft-2,behavior:'smooth'})}
+  anterior.addEventListener('click',function(){irPara(indice()-1)});
+  proxima.addEventListener('click',function(){irPara(indice()+1)});
+  pontinhos.forEach(function(p,i){p.addEventListener('click',function(){irPara(i)})});
+  trilho.addEventListener('scroll',function(){window.requestAnimationFrame(atualizar)},{passive:true});
+  window.addEventListener('resize',atualizar);
+  atualizar();
+})();
 </script>
 </body>
 </html>
