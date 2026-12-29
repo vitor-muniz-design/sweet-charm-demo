@@ -6,97 +6,173 @@
 <title>Demonstração · Sweet Charm · Doce Encanto — Brigadeiros Gourmet em Santo André</title>
 <meta name="description" content="Brigadeiros gourmet artesanais em Santo André. Coxinha de morango, sabores variados, pão de mel trufado e demonstração de portfólio, sem encomendas.">
 <style>
-:root{--chocolate:#21100d;--chocolate2:#351a14;--rosa:#f4a7bd;--rosa2:#d95d84;--creme:#fff4ec;--texto:#fff8f3;--muted:#e8cbc2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--chocolate);color:var(--texto);line-height:1.55}
-a{color:inherit}.topo{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 22px;background:rgba(33,16,13,.94);border-bottom:1px solid rgba(244,167,189,.25);backdrop-filter:blur(10px)}
-.marca{font-family:Georgia,serif;font-size:1.3rem;font-weight:700}.marca span{color:var(--rosa)}.topo nav{display:flex;gap:18px}.topo a{text-decoration:none;font-weight:700}
-.hero{padding:78px 22px 64px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(217,93,132,.38),transparent 55%),linear-gradient(180deg,#351a14,#21100d)}
-.selo{display:inline-block;padding:8px 14px;border:1px solid rgba(244,167,189,.55);border-radius:999px;color:var(--rosa);font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(3.2rem,12vw,7rem);line-height:.92;margin:24px 0 18px}h1 em{color:var(--rosa)}
-.hero p{max-width:720px;margin:auto;font-size:1.16rem;color:var(--muted)}.botao{display:inline-block;margin-top:30px;background:var(--rosa2);color:white;padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:800;box-shadow:0 14px 32px rgba(217,93,132,.3)}
-main{max-width:1120px;margin:auto;padding:26px 20px 90px}section{margin-top:62px}h2{font-family:Georgia,serif;font-size:2.35rem;margin:0 0 10px;color:var(--rosa)}.intro{color:var(--muted);max-width:760px}
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}@media(max-width:760px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}.card{background:linear-gradient(160deg,#3b1e17,#281410);border:1px solid rgba(244,167,189,.28);border-radius:26px;padding:25px;box-shadow:0 16px 36px rgba(0,0,0,.22)}
-.card h3{margin-top:0;font-size:1.3rem}.card p{color:var(--muted)}.preco{color:var(--rosa);font-size:1.25rem;font-weight:800}.destaque{background:linear-gradient(145deg,#6b2440,#351a14);border-color:var(--rosa)}
-.sabores{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.sabor{background:var(--creme);color:#351a14;padding:9px 14px;border-radius:999px;font-weight:700}
-.depoimento{font-family:Georgia,serif;font-size:1.22rem}.autor{color:var(--rosa);font-weight:700}
-.passos{background:var(--creme);color:#351a14;border-radius:30px;padding:30px}.passos h2{color:#8f1d45}.passos p{color:#5b342b}.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
-footer{text-align:center;padding:38px 20px;border-top:1px solid rgba(244,167,189,.25);color:var(--muted)}.fixo{position:fixed;right:16px;bottom:16px;background:#25d366;color:#102016;padding:15px 21px;border-radius:999px;text-decoration:none;font-weight:900;box-shadow:0 14px 30px rgba(0,0,0,.32)}
-@media(max-width:640px){.topo nav{display:none}.hero{padding-top:56px}}
-
-input,select,textarea{font-size:16px!important}
-body{padding-bottom:96px;overflow-x:hidden}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Jost:wght@400;500;600;700&display=swap');
+:root{
+  --marrom:#2a160d; --marrom2:#3d2113; --cacau:#5a3520;
+  --dourado:#c19a3d; --dourado2:#e3c878; --dourado-suave:#f0e0b8;
+  --creme:#f8f1e4; --creme2:#fffaf0; --areia:#efe3cd;
+  --texto:#33200f; --muted:#7a5c42; --linha:#e2d2b2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Jost',Arial,sans-serif;background:var(--creme);color:var(--texto);line-height:1.55;padding-bottom:96px;overflow-x:hidden}
 img{max-width:100%}
-@media(max-width:760px){main{padding:18px 14px 90px}.hero{padding:52px 18px 44px}h1{font-size:3.4rem}h2{font-size:2rem}.card{border-radius:18px}.topo{padding:13px 16px}}
-
-body{background:#fff7f3;color:#351a14}
-.topo{background:rgba(255,247,243,.96);border-bottom:1px solid #f0d5dc;color:#351a14}
-.marca{color:#351a14}.marca span{color:#c72c62}
-.hero{background:radial-gradient(circle at 82% 20%,rgba(244,167,189,.55),transparent 34%),linear-gradient(120deg,#2b120e,#4a2118);color:#fff8f3;text-align:left;padding:76px 7vw 66px}
-.hero p{margin:0;color:#f2d7ce}.selo{color:#f4a7bd}
-main{max-width:1240px}
-h2{color:#8f1d45;font-size:2.15rem}
-.intro{color:#6b463d}
-.card{background:white;border:1px solid #f0d5dc;box-shadow:0 12px 30px rgba(80,20,45,.08);color:#351a14}
-.card p{color:#6b463d}.preco{color:#c72c62}.destaque{background:linear-gradient(145deg,#6b2440,#351a14);color:white}.destaque p{color:#f2d7ce}
-.sabor{background:#ffe3ec;color:#8f1d45}
-.passos{background:#ffe9f0}
-footer{background:#2b120e;color:#f2d7ce}
-#barraCarrinho{background:#351a14!important;color:white!important}
-input,select,textarea{background:white;color:#351a14;border:1px solid #e8c4cf!important}
-#clientes .grade{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){#clientes .grade{gap:8px}#clientes .card{min-width:0;padding:14px 8px;border-radius:18px;overflow-wrap:break-word}#clientes .depoimento{font-size:clamp(.78rem,3.6vw,.95rem);line-height:1.35;margin:0 0 8px}#clientes .autor{font-size:clamp(.66rem,3vw,.8rem);line-height:1.3;margin:0}} .categoria{margin-top:42px;scroll-margin-top:90px}.titulo-categoria{font-family:Georgia,serif;font-size:1.9rem;color:#8f1d45;margin:0 0 6px}</style>
+a{color:inherit}
+.aviso{position:relative;z-index:60;background:var(--marrom);color:var(--dourado-suave);text-align:center;padding:11px 16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;border-bottom:1px solid var(--dourado)}
+.topo{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;background:rgba(248,241,228,.96);border-bottom:1px solid var(--linha);backdrop-filter:blur(10px)}
+.marca{font-family:'Playfair Display',Georgia,serif;font-size:1.45rem;font-weight:800;color:var(--marrom);letter-spacing:.01em}
+.marca span{color:var(--dourado);font-style:italic}
+.topo nav{display:flex;gap:22px}
+.topo nav a{text-decoration:none;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--cacau)}
+.topo nav a:hover{color:var(--dourado)}
+/* HERO premium marrom/dourado com foto apetitosa */
+.hero{position:relative;color:#fff8ec;text-align:left;padding:84px 7vw 76px;overflow:hidden;background:var(--marrom)}
+.hero::before{content:"";position:absolute;inset:0;background:url('../assets/brigadeiros.jpg') center/cover no-repeat;opacity:.5;transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(42,22,13,.97) 0%,rgba(42,22,13,.88) 46%,rgba(61,33,19,.45) 78%,rgba(42,22,13,.25) 100%),linear-gradient(0deg,rgba(42,22,13,.85),transparent 45%)}
+.hero>*{position:relative;z-index:1}
+.selo{display:inline-block;padding:8px 16px;border:1px solid var(--dourado);border-radius:999px;color:var(--dourado2);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;background:rgba(42,22,13,.55)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(3.4rem,12vw,7.2rem);line-height:.95;margin:26px 0 8px;font-weight:800}
+h1 em{color:var(--dourado2);font-style:italic;font-weight:700}
+.regua{width:88px;height:2px;background:linear-gradient(90deg,var(--dourado),transparent);margin:20px 0}
+.hero p{max-width:560px;margin:0;font-size:1.18rem;color:#f3e4c8}
+.botao{display:inline-block;margin-top:32px;background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:var(--marrom);padding:16px 32px;border-radius:999px;text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;box-shadow:0 16px 36px rgba(0,0,0,.4);border:1px solid var(--dourado2)}
+.botao:active{transform:translateY(1px)}
+main{max-width:1240px;margin:auto;padding:26px 20px 70px}
+section{margin-top:64px;scroll-margin-top:110px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--dourado);margin:0 0 8px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:2.4rem;margin:0 0 10px;color:var(--marrom);font-weight:800}
+h2 em{color:var(--dourado);font-style:italic}
+.intro{color:var(--muted);max-width:760px;font-size:1.05rem}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:var(--creme2);border:1px solid var(--linha);border-radius:20px;padding:25px;box-shadow:0 14px 34px rgba(90,53,32,.10);color:var(--texto)}
+.card h3{margin:0 0 6px;font-family:'Playfair Display',Georgia,serif;font-size:1.22rem;color:var(--marrom)}
+.card p{color:var(--muted)}
+.preco{color:var(--cacau);font-size:1.2rem;font-weight:700;letter-spacing:.02em}
+.preco::before{content:"";display:block;width:34px;height:2px;background:var(--dourado);margin-bottom:8px}
+.sabores{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sabor{background:transparent;border:1px solid var(--dourado);color:var(--cacau);padding:9px 16px;border-radius:999px;font-weight:600}
+.sabor:hover{background:var(--dourado-suave)}
+/* Categorias circulares com anel dourado */
+.categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;text-align:center;margin-top:26px}
+.categorias a{text-decoration:none;color:var(--marrom);font-weight:600;letter-spacing:.04em}
+.categorias img{width:108px;height:108px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 12px;border:3px solid var(--creme2);outline:2px solid var(--dourado);box-shadow:0 12px 26px rgba(90,53,32,.25)}
+/* Depoimentos em faixa marrom */
+#clientes{background:linear-gradient(150deg,var(--marrom2),var(--marrom));border:1px solid var(--dourado);border-radius:28px;padding:38px 30px;color:#fff8ec}
+#clientes h2{color:#fff8ec}
+#clientes .card{background:rgba(255,250,240,.06);border-color:rgba(227,200,120,.45);box-shadow:none;color:#fff8ec}
+.depoimento{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.3rem;color:#fff8ec;margin:0 0 10px}
+.autor{color:var(--dourado2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;margin:0}
+/* Cardápio */
+.categoria{margin-top:44px;scroll-margin-top:110px}
+.titulo-categoria{font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;color:var(--marrom);margin:0}
+.titulo-categoria::after{content:"";display:block;width:56px;height:2px;background:var(--dourado);margin-top:8px}
+.produto{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.produto img{width:100%;height:168px;object-fit:cover;display:block}
+.produto .corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:2px;flex:1}
+.qtd{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:12px}
+.qtd button{width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer;line-height:1}
+.qtd .menos{border:1px solid var(--dourado);background:transparent;color:var(--cacau)}
+.qtd .mais{border:1px solid var(--marrom);background:var(--marrom);color:var(--dourado2)}
+.qtd strong{font-size:22px;min-width:24px;text-align:center}
+.caixinha{margin-top:26px;background:linear-gradient(150deg,var(--marrom2),var(--marrom));color:#fff8ec;border-color:var(--dourado)}
+.caixinha h3{color:#fff8ec}
+.caixinha .preco{color:var(--dourado2)}
+.botao-desativado{border:1px solid rgba(227,200,120,.5);background:transparent;color:var(--dourado-suave);opacity:.75;cursor:not-allowed;box-shadow:none}
+footer{text-align:center;padding:44px 20px;border-top:2px solid var(--dourado);background:var(--marrom);color:#f3e4c8}
+footer strong{font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;color:#fff8ec}
+footer .ouro{color:var(--dourado2);font-style:italic}
+.fixo{position:fixed;right:16px;bottom:92px;z-index:40;background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:var(--marrom);padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;box-shadow:0 14px 30px rgba(42,22,13,.4)}
+#barraCarrinho{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--marrom);color:#fff8ec;border:1px solid var(--dourado);border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 18px 42px rgba(42,22,13,.45)}
+#barraCarrinho .selo-demo{background:transparent;border:1px solid var(--dourado);color:var(--dourado2);padding:10px 16px;border-radius:999px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;white-space:nowrap}
+@media(max-width:760px){
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  main{padding:18px 14px 60px}
+  .hero{padding:56px 20px 52px}
+  .hero::after{background:linear-gradient(180deg,rgba(42,22,13,.92),rgba(42,22,13,.78) 60%,rgba(42,22,13,.92))}
+  h1{font-size:3.5rem} h2{font-size:2.05rem}
+  .card{border-radius:16px;padding:18px}
+  .produto{padding:0}.produto img{height:128px}.produto .corpo{padding:14px}
+  .topo{padding:12px 16px}.topo nav{display:none}
+  #clientes{padding:28px 18px}
+  #clientes .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #clientes .card{min-width:0;padding:14px 8px;border-radius:16px;overflow-wrap:break-word}
+  #clientes .depoimento{font-size:clamp(.78rem,3.6vw,.95rem);line-height:1.35}
+  #clientes .autor{font-size:clamp(.62rem,3vw,.76rem)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<div role="note" style="position:sticky;top:0;z-index:50;background:#351a14;color:#ffe9f0;text-align:center;padding:12px 16px;font-weight:800">Demonstração de portfólio — encomendas desativadas</div><header class="topo"><div class="marca">Sweet <span>Charm</span></div><nav><a href="#sabores">Sabores</a><a href="#clientes">Clientes</a></nav></header>
+<div class="aviso" role="note">Demonstração de portfólio — encomendas desativadas</div>
+<header class="topo"><div class="marca">Sweet <span>Charm</span></div><nav><a href="#sabores">Sabores</a><a href="#categorias">Categorias</a><a href="#comprar">Cardápio</a><a href="#clientes">Clientes</a></nav></header>
+
 <section class="hero">
-<span class="selo">Santo André · Delivery · Demonstração de portfólio</span>
+<span class="selo">Santo André · Delivery · Demonstração</span>
 <h1>Doce <em>Encanto</em></h1>
+<div class="regua" aria-hidden="true"></div>
 <p>Brigadeiros gourmet artesanais, feitos com carinho para presentear, comemorar e adoçar o dia. A especialidade da casa é a coxinha de morango.</p>
 <a class="botao" href="#comprar">Ver o cardápio</a>
 </section>
+
 <main>
 <section id="sabores">
-<h2>Sabores</h2>
+<p class="kicker">Confeitaria artesanal</p>
+<h2>Sabores <em>da casa</em></h2>
 <p class="intro">Qualquer sabor de brigadeiro por R$ 3,00 a unidade. Monte uma caixinha de exemplo com os seus favoritos.</p>
 <div class="sabores">
 <span class="sabor">Tradicional 50% cacau</span><span class="sabor">Beijinho</span><span class="sabor">Palha italiana</span><span class="sabor">Dois amores</span><span class="sabor">Bicho de pé</span><span class="sabor">Paçoca</span><span class="sabor">Cappuccino</span><span class="sabor">Ninho com Nutella</span><span class="sabor">Ninho com uva verde</span><span class="sabor">Maracujá</span><span class="sabor">Limão</span><span class="sabor">Chocomenta</span><span class="sabor">Oreo</span><span class="sabor">Chocolate amargo</span><span class="sabor">Café</span><span class="sabor">Nesquik</span>
 </div>
 </section>
+
+<section id="categorias">
+<p class="kicker">Escolha a sua</p>
+<h2>Categorias</h2>
+<div class="categorias">
+<a href="#brigadeiros"><img src="../assets/brigadeiros.jpg" alt="Brigadeiros">Brigadeiros</a>
+<a href="#coxinha-de-morango"><img src="../assets/coxinha.jpg" alt="Coxinha de morango">Coxinha de morango</a>
+<a href="#caixinhas"><img src="../assets/caixinha.jpg" alt="Caixinhas">Caixinhas</a>
+<a href="#tematicos"><img src="../assets/tematicos.jpg" alt="Temáticos">Temáticos</a>
+<a href="#pao-de-mel"><img src="../assets/pao-de-mel.jpg" alt="Pão de mel">Pão de mel</a>
+</div>
+</section>
+
+<section id="comprar">
+<p class="kicker">Cardápio de demonstração</p>
+<h2>Ver o <em>cardápio</em></h2>
+<div id="loja"></div>
+<div class="card caixinha">
+<h3>Sua caixinha de exemplo</h3>
+<h3 class="preco" id="total">Total: R$ 0,00</h3>
+<button class="botao botao-desativado" type="button" disabled aria-disabled="true">Encomendas desativadas nesta demonstração</button>
+<p id="confirmacao" role="status"></p>
+</div>
+</section>
+
 <section id="clientes">
-<h2>Quem provou, aprovou</h2>
+<p class="kicker">Quem provou</p>
+<h2>Quem provou, <em>aprovou</em></h2>
 <div class="grade">
 <article class="card"><p class="depoimento">“Caixinhas da felicidade.”</p><p class="autor">Cliente Sweet Charm</p></article>
 <article class="card"><p class="depoimento">“São maravilhosos, super recomendo.”</p><p class="autor">Cliente Sweet Charm</p></article>
 <article class="card"><p class="depoimento">“Os melhores.”</p><p class="autor">Cliente Sweet Charm</p></article>
 </div>
 </section>
+</main>
 
-<section><h2>Escolha sua categoria</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;text-align:center;margin-top:22px"><a href="#brigadeiros" style="text-decoration:none;color:#351a14;font-weight:700"><img src="../assets/brigadeiros.jpg" alt="Brigadeiros" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Brigadeiros</a><a href="#coxinha-de-morango" style="text-decoration:none;color:#351a14;font-weight:700"><img src="../assets/coxinha.jpg" alt="Coxinha de morango" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Coxinha de morango</a><a href="#caixinhas" style="text-decoration:none;color:#351a14;font-weight:700"><img src="../assets/caixinha.jpg" alt="Caixinhas" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Caixinhas</a><a href="#tematicos" style="text-decoration:none;color:#351a14;font-weight:700"><img src="../assets/tematicos.jpg" alt="Temáticos" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Temáticos</a><a href="#pao-de-mel" style="text-decoration:none;color:#351a14;font-weight:700"><img src="../assets/pao-de-mel.jpg" alt="Pão de mel" style="width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px">Pão de mel</a></div></section><section id="comprar">
-<h2>Ver o cardápio</h2>
-<div id="loja"></div>
-<div class="card" style="margin-top:22px">
-<h3>Sua caixinha</h3>
+<footer><strong>Sweet Charm · <span class="ouro">Doce Encanto</span></strong><br>Brigadeiros gourmet artesanais em Santo André<br><small>Demonstração de portfólio — encomendas desativadas</small></footer>
+<a class="fixo" href="#comprar">Cardápio</a>
+<div id="barraCarrinho"><strong id="resumoCarrinho">Sua caixinha de exemplo está vazia</strong><span class="selo-demo">Demonstração</span></div>
 
-
-
-
-
-<h3 id="total">Total: R$ 0,00</h3>
-<button class="botao" style="border:0;opacity:.55;cursor:not-allowed" disabled aria-disabled="true">Encomendas desativadas nesta demonstração</button>
-<p id="confirmacao" role="status"></p>
-</div>
-</section>
 <script>
 const produtos=[
 {nome:'Brigadeiro tradicional 50% cacau',preco:300,foto:'../assets/produtos/produto-01.jpg'},{nome:'Brigadeiro de beijinho',preco:300,foto:'../assets/produtos/produto-02.jpg'},{nome:'Brigadeiro de palha italiana',preco:300,foto:'../assets/produtos/produto-03.jpg'},{nome:'Brigadeiro dois amores',preco:300,foto:'../assets/produtos/produto-04.jpg'},{nome:'Brigadeiro bicho de pé',preco:300,foto:'../assets/produtos/produto-05.jpg'},{nome:'Brigadeiro de paçoca',preco:300,foto:'../assets/produtos/produto-06.jpg'},{nome:'Brigadeiro de cappuccino',preco:300,foto:'../assets/produtos/produto-07.jpg'},{nome:'Brigadeiro de ninho com Nutella',preco:300,foto:'../assets/produtos/produto-08.jpg'},{nome:'Brigadeiro de ninho com uva verde',preco:300,foto:'../assets/produtos/produto-09.jpg'},{nome:'Brigadeiro de maracujá',preco:300,foto:'../assets/produtos/produto-10.jpg'},{nome:'Brigadeiro de limão',preco:300,foto:'../assets/produtos/produto-11.jpg'},{nome:'Brigadeiro de chocomenta',preco:300,foto:'../assets/produtos/produto-12.jpg'},{nome:'Pão de mel trufado',preco:850,foto:'../assets/produtos/produto-13.jpg'},{nome:'Coxinha de morango',preco:1000,foto:'../assets/coxinha.jpg'},{nome:'Caixinha com 4 brigadeiros',preco:1200,foto:'../assets/caixinha.jpg'},{nome:'Brigadeiro temático',preco:300,foto:'../assets/tematicos.jpg'}
 ];
-let carrinho={};const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');
-const secoes=[{id:'brigadeiros',titulo:'Brigadeiros',itens:[0,1,2,3,4,5,6,7,8,9,10,11]},{id:'coxinha-de-morango',titulo:'Coxinha de morango',itens:[13]},{id:'caixinhas',titulo:'Caixinhas',itens:[14]},{id:'tematicos',titulo:'Temáticos',itens:[15]},{id:'pao-de-mel',titulo:'Pão de mel',itens:[12]}]; document.querySelector('#loja').innerHTML=secoes.map(secao=>`<section class="categoria" id="${secao.id}"><h3 class="titulo-categoria">${secao.titulo}</h3><div class="grade">${secao.itens.map(i=>{const p=produtos[i];return `<article class="card" style="overflow:hidden;padding:0"><img src="${p.foto}" alt="${p.nome}" style="width:100%;height:150px;object-fit:cover;display:block"><div style="padding:20px"><h3>${p.nome}</h3><p class="preco">${real(p.preco)}</p><div style="display:flex;align-items:center;gap:12px"><button aria-label="Diminuir" style="width:42px;height:42px;border-radius:50%;border:0;font-size:22px;cursor:pointer" onclick="mudar(${i},-1)">−</button><strong id="q${i}" style="font-size:22px">0</strong><button aria-label="Aumentar" style="width:42px;height:42px;border-radius:50%;border:0;background:#d95d84;color:white;font-size:22px;cursor:pointer" onclick="mudar(${i},1)">+</button></div></div></article>`}).join('')}</div></section>`).join('');
+let carrinho={};
+const real=c=>'R$ '+(c/100).toFixed(2).replace('.',',');
+const secoes=[{id:'brigadeiros',titulo:'Brigadeiros',itens:[0,1,2,3,4,5,6,7,8,9,10,11]},{id:'coxinha-de-morango',titulo:'Coxinha de morango',itens:[13]},{id:'caixinhas',titulo:'Caixinhas',itens:[14]},{id:'tematicos',titulo:'Temáticos',itens:[15]},{id:'pao-de-mel',titulo:'Pão de mel',itens:[12]}];
+document.querySelector('#loja').innerHTML=secoes.map(secao=>`<section class="categoria" id="${secao.id}"><h3 class="titulo-categoria">${secao.titulo}</h3><div class="grade">${secao.itens.map(i=>{const p=produtos[i];return `<article class="card produto"><img src="${p.foto}" alt="${p.nome}" loading="lazy"><div class="corpo"><h3>${p.nome}</h3><p class="preco">${real(p.preco)}</p><div class="qtd"><button type="button" class="menos" aria-label="Diminuir ${p.nome}" onclick="mudar(${i},-1)">−</button><strong id="q${i}">0</strong><button type="button" class="mais" aria-label="Aumentar ${p.nome}" onclick="mudar(${i},1)">+</button></div></div></article>`}).join('')}</div></section>`).join('');
 function mudar(i,d){carrinho[i]=Math.max(0,(carrinho[i]||0)+d);if(!carrinho[i])delete carrinho[i];document.querySelector('#q'+i).textContent=carrinho[i]||0;atualizar()}
-function atualizar(){let total=Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i].preco*q,0);document.querySelector('#total').textContent='Total: '+real(total);let qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.querySelector('#barraCarrinho').innerHTML='<span>'+(qtd?qtd+' '+(qtd==1?'item':'itens')+' • '+real(total):'Sua caixinha de exemplo está vazia')+'</span><span style="background:#8a8a8a;color:white;padding:10px 16px;border-radius:999px;font-weight:800">Demonstração</span>';return total}
+function atualizar(){let total=Object.entries(carrinho).reduce((s,[i,q])=>s+produtos[i].preco*q,0);let qtd=Object.values(carrinho).reduce((s,q)=>s+q,0);document.querySelector('#total').textContent='Total: '+real(total);document.querySelector('#resumoCarrinho').textContent=qtd?qtd+' '+(qtd==1?'item':'itens')+' • '+real(total):'Sua caixinha de exemplo está vazia';return total}
 </script>
-</main>
-
-<footer><strong>Sweet Charm · Doce Encanto</strong><br>Brigadeiros gourmet artesanais em Santo André</footer>
-<a class="fixo" href="#comprar">Cardápio</a>
-<div id="barraCarrinho" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff4ec;color:#351a14;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35)"><strong>Sua caixinha de exemplo está vazia</strong><span style="background:#8a8a8a;color:white;padding:12px 18px;border-radius:999px;font-weight:800">Demonstração</span></div></body>
+</body>
 </html>
